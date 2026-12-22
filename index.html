@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exieveland · 作品小站</title>
+<style>
+  :root { --paper:#F6E7CC; --ink:#5B2716; --red:#D6432A; --gold:#F5C24C; }
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100vh; background:var(--paper); color:var(--ink);
+         font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+         display:flex; flex-direction:column; align-items:center; padding:48px 20px 64px; }
+  h1 { font-size:30px; margin:0 0 6px; letter-spacing:.04em; }
+  .sub { margin:0 0 34px; opacity:.75; font-size:15px; }
+  .grid { width:100%; max-width:960px; display:grid; gap:20px;
+          grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); }
+  a.card { display:flex; flex-direction:column; gap:10px; padding:24px 22px 22px;
+           background:#FFF9EC; border:2px solid var(--ink); border-radius:18px;
+           box-shadow:0 5px 0 rgba(91,39,22,.28); text-decoration:none; color:inherit;
+           transition:transform .15s ease, box-shadow .15s ease; }
+  a.card:hover { transform:translateY(-3px); box-shadow:0 8px 0 rgba(91,39,22,.28); }
+  .tag { align-self:flex-start; font-size:12px; padding:3px 10px; border-radius:999px;
+         background:var(--gold); border:1.5px solid var(--ink); }
+  .name { font-size:21px; font-weight:700; line-height:1.35; }
+  .desc { font-size:14px; line-height:1.7; opacity:.82; flex:1; }
+  .go { font-size:14px; font-weight:700; color:var(--red); }
+  footer { margin-top:40px; font-size:13px; opacity:.6; }
+</style>
+</head>
+<body>
+  <h1>Exieveland · 作品小站</h1>
+  <p class="sub">重庆 · 荣昌非遗与巴渝风物小游戏合集，点开即玩</p>
+  <div class="grid">
+    <a class="card" href="./rongchang-fan-anshan/">
+      <span class="tag">荣昌折扇</span>
+      <span class="name">荣昌折扇 · 安扇小坊</span>
+      <span class="desc">跟着向导昌鹅选竹、削骨、烫钉、烘焙、刷矾、书画穿面，六道工序做一把荣昌折扇。</span>
+      <span class="go">开始游戏 →</span>
+    </a>
+    <a class="card" href="./rongchang-pottery-antao/">
+      <span class="tag">荣昌陶</span>
+      <span class="name">荣昌陶罐 · 安陶小坊</span>
+      <span class="desc">跟着向导昌鹅拉坯、上釉、绕纹样带、入龙窑烧制，把带着窑温的荣昌陶罐交到委托人手上。</span>
+      <span class="go">开始游戏 →</span>
+    </a>
+    <a class="card" href="./ee-shouna/">
+      <span class="tag">整理收纳</span>
+      <span class="name">鹅鹅收纳</span>
+      <span class="desc">治愈系收纳小游戏：按住物品拖回原位，把乱糟糟的角落一点点收整齐。</span>
+      <span class="go">开始游戏 →</span>
+    </a>
+    <a class="card" href="./chang-e-moon/">
+      <span class="tag">接方块</span>
+      <span class="name">昌鹅奔月</span>
+      <span class="desc">按住左右拖动，用头接住落下的脖子段，让昌鹅的脖子越伸越长，一路够到月亮。</span>
+      <span class="go">开始游戏 →</span>
+    </a>
+  </div>
+  <footer>© Exieveland · 游戏为原创数字文创作品</footer>
+</body>
+</html>

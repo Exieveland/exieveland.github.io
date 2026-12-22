@@ -1,0 +1,31 @@
+name: Setup Game Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/setup.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download game pages
+        run: |
+          mkdir -p rongchang-pottery-antao ee-shouna chang-e-moon
+          curl -fsSL --retry 3 -o rongchang-pottery-antao/index.html "https://aka.doubaocdn.com/s/BFmHil9Rap"
+          curl -fsSL --retry 3 -o ee-shouna/index.html "https://aka.doubaocdn.com/s/r3uooVpPgk"
+          curl -fsSL --retry 3 -o chang-e-moon/index.html "https://aka.doubaocdn.com/s/VMkhVWLa7k"
+          touch .nojekyll
+          ls -l rongchang-pottery-antao/index.html ee-shouna/index.html chang-e-moon/index.html
+      - name: Commit files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Add three game pages"
+          git push
