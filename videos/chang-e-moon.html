@@ -6,48 +6,32 @@
 <meta name="theme-color" content="#F6E7CC">
 <title>昌鹅奔月 · 游戏讲解视频</title>
 <style>
-  :root { --paper:#F6E7CC; --ink:#5B2716; --red:#D6432A; --gold:#F5C24C; --card:#FFF9EC; }
+  :root { --paper:#F6E7CC; --ink:#5B2716; }
   * { box-sizing: border-box; }
   html, body { margin:0; padding:0; }
   body { min-height:100vh; min-height:100dvh; background:var(--paper); color:var(--ink);
          font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
          display:flex; flex-direction:column; align-items:center;
-         padding:18px 14px calc(18px + env(safe-area-inset-bottom)); }
-  header { text-align:center; margin-bottom:12px; }
-  h1 { font-size:20px; margin:0 0 4px; letter-spacing:.03em; }
-  .sub { margin:0; font-size:12.5px; opacity:.72; }
-  main { width:100%; max-width:560px; display:flex; flex-direction:column; align-items:center; }
-  .stage { width:100%; background:#1c0f08; border:2.5px solid var(--ink); border-radius:18px;
-           box-shadow:0 6px 0 rgba(91,39,22,.28); overflow:hidden; }
-  video { display:block; width:100%; height:auto; max-height:72vh; max-height:72dvh;
+         padding:16px 14px calc(16px + env(safe-area-inset-bottom)); }
+  h1 { font-size:20px; margin:0 0 12px; letter-spacing:.03em; text-align:center; }
+  .stage { width:100%; max-width:560px; background:#1c0f08; border:2.5px solid var(--ink);
+           border-radius:18px; box-shadow:0 6px 0 rgba(91,39,22,.28); overflow:hidden; }
+  video { display:block; width:100%; height:auto; max-height:78vh; max-height:78dvh;
           background:#000; object-fit:contain; }
-  .hint { margin:12px 0 0; font-size:13px; opacity:.8; text-align:center; line-height:1.7; }
-  .pill { display:inline-block; margin-top:10px; padding:4px 14px; border-radius:999px;
-          background:var(--gold); border:1.5px solid var(--ink); font-size:12.5px; font-weight:700; }
-  footer { margin-top:18px; font-size:12px; opacity:.55; text-align:center; }
 </style>
 </head>
 <body>
-  <header>
-    <h1>昌鹅奔月 · 游戏讲解视频</h1>
-    <p class="sub">荣昌非遗数字文创作品 · 玩法演示</p>
-  </header>
-  <main>
-    <div class="stage">
-      <video id="v" controls playsinline webkit-playsinline preload="metadata">
-        <source src="./chang-e-moon.mp4" type="video/mp4">
-        当前浏览器不支持视频播放，请换用系统浏览器打开本页面。
-      </video>
-    </div>
-    <span class="pill">点击画面中的 ▶ 即可播放 · 约 39 秒</span>
-    <p class="hint">如果打开后没有自动播放，点一下画面中的 ▶ 即可；也可点播放器右下角进入全屏观看。</p>
-  </main>
-  <footer>© Exieveland · 原创数字文创作品</footer>
+  <h1>昌鹅奔月 · 游戏讲解视频</h1>
+  <div class="stage">
+    <video id="v" controls playsinline webkit-playsinline preload="metadata">
+      <source src="./chang-e-moon.mp4" type="video/mp4">
+      当前浏览器不支持视频播放，请换用系统浏览器打开本页面。
+    </video>
+  </div>
   <script>
     (function () {
       var v = document.getElementById('v');
       if (!v) return;
-      // 扫码进入后在允许自动播放的环境里直接开始；被拦截时保持默认播放按钮
       v.addEventListener('canplay', function () {
         var p = v.play();
         if (p && typeof p.catch === 'function') { p.catch(function () {}); }
